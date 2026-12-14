@@ -1,0 +1,70 @@
+name: ykfabioChallenges
+version: 0.2.1
+main: de.ykfabio.challenges.YkfabioChallenges
+api-version: '26.3'
+folia-supported: true
+author: ykfabio
+description: Network-wide challenges system for Folia 26.3
+
+commands:
+  challenges:
+    description: Opens the challenge catalogue from challenge-plugin.de
+    usage: /challenges
+    permission: ykfabio.admin
+  spec:
+    description: Toggles the staff spectator mode
+    usage: /spec
+    permission: ykfabio.admin
+  remove:
+    description: Excludes a player from the active challenge
+    usage: /remove <player>
+    permission: ykfabio.admin
+  reset:
+    description: Queues a coordinated challenge-world reset
+    usage: /reset
+    permission: ykfabio.admin
+  gm:
+    description: Changes the game mode
+    usage: /gm <0|1|2|3>
+    permission: ykfabio.admin
+  send:
+    description: Sends a player to another network server
+    usage: /send <player> <server>
+    permission: ykfabio.admin
+  setting:
+    description: Opens the network gameplay settings
+    usage: /setting
+    permission: ykfabio.admin
+  admin:
+    description: Toggles the admin display rank
+    usage: /admin
+    permission: ykfabio.admin
+  timer:
+    description: Starts or pauses the shared network timer
+    usage: /timer <start|stop>
+    permission: ykfabio.admin
+  time:
+    description: Configures or resets the shared timer
+    usage: /time <set <seconds|MM:SS|HH:MM:SS>|reset>
+    permission: ykfabio.admin
+  teams:
+    description: Opens team management; supports create/add/remove/list
+    usage: /teams [create|add|remove|list] ...
+    permission: ykfabio.admin
+  find:
+    description: Finds a player on the network
+    usage: /find <player>
+    permission: ykfabio.admin
+  bp:
+    description: Opens your team's shared backpack
+    usage: /bp
+    permission: ykfabio.backpack
+    permission-message: '&cDu hast keinen Zugriff auf dieses Team-Backpack.'
+
+permissions:
+  ykfabio.admin:
+    description: Access to all ykfabio administration commands
+    default: op
+  ykfabio.backpack:
+    description: Access to the player's own team backpack
+    default: true
