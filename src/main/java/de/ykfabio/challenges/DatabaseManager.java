@@ -80,15 +80,19 @@ public final class DatabaseManager implements AutoCloseable {
                         "timer_running TINYINT(1) NOT NULL DEFAULT 0, active_run_id CHAR(36) NULL, " +
                         "reset_id CHAR(36) NULL, reset_pending TINYINT(1) NOT NULL DEFAULT 0) ENGINE=InnoDB");
                 statement.executeUpdate("CREATE TABLE IF NOT EXISTS " + table("settings") + " (" +
-                        "id TINYINT NOT NULL PRIMARY KEY, pvp TINYINT(1) NOT NULL DEFAULT 1, " +
-                        "keep_inventory TINYINT(1) NOT NULL DEFAULT 0, mob_spawning TINYINT(1) NOT NULL DEFAULT 1) ENGINE=InnoDB");
+                        "setting_key VARCHAR(64) NOT NULL PRIMARY KEY, setting_value VARCHAR(255) NOT NULL) ENGINE=InnoDB");
                 statement.executeUpdate("CREATE TABLE IF NOT EXISTS " + table("reset_acks") + " (" +
-                        "server_id VARCHAR(64) NOT NULL PRIMARY KEY, reset_id CHAR(36) NOT NULL, " +
-                        "acknowledged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB");
+                        "reset_id CHAR(36) NOT NULL, server_id VARCHAR(64) NOT NULL, " +
+                        "acknowledged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(reset_id,server_id)) ENGINE=InnoDB");
+                statement.executeUpdate("INSERT IGNORE INTO " + table("network_state") + " (id) VALUES (1)");
+                statement.executeUpdate("INSERT IGNORE INTO " + table("settings") +
+                        " (setting_key,setting_value) VALUES ('pvp','true'),('keep_inventory','false'),('mob_spawning','true')");
             }
             return null;
         });
     }
+
+    public String prefix() { return prefix; }
 
     @Override
     public void close() {
