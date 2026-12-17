@@ -16,4 +16,4 @@ The current source package is `ykfabio-challenges-source.zip` (version 0.2.1). I
 
 This version has passed static source/YAML checks, but has not yet been verified by a full Gradle build or live Folia, Velocity and MariaDB runtime tests. The build audit documents known functional gaps. Challenge-specific gameplay mechanics are not fully implemented in this core version.
 
-Challenge catalogue source: https://challenge-plugin.de/challenges/
+Challenge catalogue source: ykfabio
