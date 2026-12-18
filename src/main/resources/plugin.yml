@@ -8,8 +8,8 @@ description: BastiGHG challenge catalogue and admin foundation | Made by ykfabio
 
 commands:
   admin:
-    description: Activates or deactivates your admin mode
-    usage: /admin
+    description: Toggles your admin mode or grants an admin rank to an online player
+    usage: /admin [Spieler]
     permission: ykfabio.admin.activation
     permission-message: '&cDafür hast du keine Berechtigung.'
   challenges:

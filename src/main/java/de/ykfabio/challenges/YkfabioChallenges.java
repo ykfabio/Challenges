@@ -152,8 +152,24 @@ public final class YkfabioChallenges extends JavaPlugin
     }
 
     private boolean handleAdminCommand(CommandSender sender, String[] args) {
-        if (args.length != 0) {
-            sender.sendMessage(ChatColor.RED + "Verwendung: /admin");
+        if (args.length > 1) {
+            sender.sendMessage(ChatColor.RED + "Verwendung: /admin [Spieler]");
+            return true;
+        }
+
+        String serverId = configuredServerId();
+        String activationServer = getConfig().getString("admin.activation-server", "challenge-1");
+        if (!serverId.equalsIgnoreCase(activationServer)) {
+            sender.sendMessage(ChatColor.RED + "/admin ist nur auf " + activationServer + " verfügbar.");
+            return true;
+        }
+        if (!sender.hasPermission("ykfabio.admin.activation")) {
+            sender.sendMessage(ChatColor.RED + "Dafür hast du keine Berechtigung.");
+            return true;
+        }
+
+        if (args.length == 1) {
+            grantAdminToOnlinePlayer(sender, args[0]);
             return true;
         }
 
@@ -162,8 +178,6 @@ public final class YkfabioChallenges extends JavaPlugin
             return true;
         }
 
-        String serverId = configuredServerId();
-        String activationServer = getConfig().getString("admin.activation-server", "challenge-1");
         String lobbyServer = getConfig().getString("admin.lobby-server",
                 getConfig().getString("server.lobby", "lobby"));
 
@@ -178,15 +192,6 @@ public final class YkfabioChallenges extends JavaPlugin
             return true;
         }
 
-        if (!serverId.equalsIgnoreCase(activationServer)) {
-            player.sendMessage(ChatColor.RED + "/admin ist nur auf " + activationServer + " verfügbar.");
-            return true;
-        }
-
-        if (!player.hasPermission("ykfabio.admin.activation")) {
-            player.sendMessage(ChatColor.RED + "Dafür hast du keine Berechtigung.");
-            return true;
-        }
         if (adminModes.isActive(player)) {
             adminModes.deactivate(player);
             player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Adminmodus deaktiviert.");
@@ -196,6 +201,50 @@ public final class YkfabioChallenges extends JavaPlugin
         // Operators can activate their own persistent rank; targeting other players is not supported.
         lookupAdminRank(player, true);
         return true;
+    }
+
+
+    private void grantAdminToOnlinePlayer(CommandSender sender, String targetName) {
+        Player target = Bukkit.getOnlinePlayers().stream()
+                .filter(player -> player.getName().equalsIgnoreCase(targetName))
+                .findFirst()
+                .orElse(null);
+        if (target == null) {
+            sender.sendMessage(ChatColor.RED + "Spieler '" + targetName + "' ist nicht online.");
+            return;
+        }
+        if (database == null || databaseReady == null) {
+            sender.sendMessage(ChatColor.RED + "Die Admin-Datenbank ist nicht konfiguriert. Prüfe config.yml.");
+            return;
+        }
+
+        databaseReady.thenCompose(ignored ->
+                database.grantAdminRank(target.getUniqueId(), target.getName()))
+                .whenComplete((ignored, error) -> {
+                    Runnable senderMessage = () -> sender.sendMessage(error == null
+                            ? ChatColor.GREEN + "Admin-Rang wurde an " + target.getName() + " vergeben."
+                            : ChatColor.RED + "Der Admin-Rang konnte nicht gespeichert werden.");
+                    if (sender instanceof Player senderPlayer) {
+                        runForPlayer(senderPlayer, senderMessage);
+                    } else {
+                        senderMessage.run();
+                    }
+
+                    if (error == null) {
+                        runForPlayer(target, () -> {
+                            target.sendMessage(ADMIN_PREFIX + ChatColor.GRAY
+                                    + "Dir wurde der permanente Admin-Rang gegeben.");
+                            String lobbyServer = getConfig().getString("admin.lobby-server",
+                                    getConfig().getString("server.lobby", "lobby"));
+                            if (configuredServerId().equalsIgnoreCase(lobbyServer)) {
+                                adminModes.activate(target);
+                            }
+                        });
+                    } else {
+                        getLogger().warning("Could not grant admin rank to " + target.getName()
+                                + ": " + rootMessage(error));
+                    }
+                });
     }
 
     private void lookupAdminRank(Player player, boolean allowGrant) {
@@ -285,7 +334,15 @@ public final class YkfabioChallenges extends JavaPlugin
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (command.getName().equalsIgnoreCase("admin")) {
-            return List.of();
+            if (args.length != 1 || !sender.hasPermission("ykfabio.admin.activation")) {
+                return List.of();
+            }
+            String prefix = args[0].toLowerCase(java.util.Locale.ROOT);
+            return Bukkit.getOnlinePlayers().stream()
+                    .map(Player::getName)
+                    .filter(name -> name.toLowerCase(java.util.Locale.ROOT).startsWith(prefix))
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .toList();
         }
         if (args.length != 1 || !command.getName().equalsIgnoreCase("challenges")) {
             return List.of();

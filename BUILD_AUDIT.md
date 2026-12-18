@@ -1,9 +1,8 @@
-# ykfabio Challenges 0.4.1 – Build audit
+# ykfabio Challenges 0.4.2 – Build audit
 
-## Changes in 0.4.1
+## Changes in 0.4.2
 
-- Removed the `/admin <player>` target form.
-- `/admin` now accepts no arguments and can only affect the invoking player.
+- Removed the `/admin toggles own mode; /admin <Spieler> grants a permanent rank to an online player.n` now accepts no arguments and can only affect the invoking player.
 - Updated the project version and artifact names.
 - Kept creator attribution in plugin metadata, startup log and JAR manifest.
 - Fixed the CI source artifact path so the downloaded source artifact contains the project tree directly rather than an extra nested ZIP.
@@ -11,7 +10,7 @@
 ## Verified from source
 
 - Main class in `plugin.yml` matches `YkfabioChallenges`.
-- `/admin` and `/challenges` are declared in `plugin.yml` and registered by the main class.
+- `/admin toggles own mode; /admin <Spieler> grants a permanent rank to an online player.nd `/challenges` are declared in `plugin.yml` and registered by the main class.
 - `/challenges [page]` validates its page argument and opens the bundled catalogue menu.
 - Menu click and drag handlers cancel interaction with the menu inventory.
 - Catalogue entries are checked for required fields, unique names and HTTPS YouTube URLs.

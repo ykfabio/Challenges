@@ -27,7 +27,7 @@ jobs:
       - name: Upload source package
         uses: actions/upload-artifact@v4
         with:
-          name: ykfabio-challenges-sources-0.4.1
+          name: ykfabio-challenges-sources-0.4.2
           path: |
             README.md
             BUILD_AUDIT.md
@@ -41,7 +41,7 @@ jobs:
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
-          name: ykfabio-challenges-0.4.1
-          path: build/libs/ykfabio-challenges-0.4.1.jar
+          name: ykfabio-challenges-0.4.2
+          path: build/libs/ykfabio-challenges-0.4.2.jar
           if-no-files-found: error
           retention-days: 7

@@ -1,6 +1,6 @@
 # ykfabio Challenges
 
-**Version:** 0.4.1  
+**Version:** 0.4.2  
 **Author:** ykfabio  
 **Branding:** Made by ykfabio
 
@@ -12,8 +12,9 @@ Minecraft plugin foundation for Folia 26.3, built with Java 25.
 - The menu catalogue is bundled in the plugin JAR and loaded locally without a runtime web request.
 - Each catalogue entry includes a source video URL.
 - The bundled catalogue currently contains 26 entries. It is not a verified complete list of every BastiGHG challenge.
-- `/admin` has no player-target argument. It only affects the player who runs it.
-- On the configured activation server, an operator can activate their own persistent admin rank and toggle their local admin mode.
+- `/admin` toggles the invoking player's admin mode on the configured activation server.
+- `/admin <Spieler>` grants a permanent admin rank to an online player and stores it in MariaDB.
+- The target must be online and the command sender needs `ykfabio.admin.activation` (default: operators).
 - Players with a stored admin rank automatically receive admin mode on the configured lobby server.
 - Admin-only permissions are attached temporarily and removed when admin mode is disabled or the player leaves.
 - MariaDB stores admin rank state and the project has shared database schema foundations for later features.
