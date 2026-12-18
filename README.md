@@ -16,7 +16,7 @@ Minecraft plugin project for Folia 26.3 (Java 25).
 
 ## Configuration
 
-Configure a unique `server.id` on each Folia server. Set `admin.activation-server` to the one server where an operator may grant/toggle an admin rank. Set `admin.lobby-server` to the lobby's ID.
+Set `server.name`, `server.id`, and `server.role` separately on every Paper/Folia backend. Example: Lobby uses `name: "Lobby"`, `id: lobby`, `role: lobby`; Challenge 1 uses `name: "Challenge 1"`, `id: challenge-1`, `role: challenge`. Velocity is a proxy, not a Paper/Folia backend, so this plugin JAR must not be installed on Velocity; configure its name in Velocity separately. The plugin logs the configured name, ID, and role at startup.\n\n`/admin` toggles your own admin mode on the configured activation server. `/admin <Spieler>` grants a persistent admin rank to an online player and can be run by the console as well as an authorized operator. The target player must be online on that backend when the command is run. Set `admin.activation-server` to the one server where an operator may grant/toggle an admin rank. Set `admin.lobby-server` to the lobby's ID.
 
 Configure MariaDB credentials in `database` on every server. All servers must use the same database and table prefix. Never leave the password as `CHANGE_ME`.
 
