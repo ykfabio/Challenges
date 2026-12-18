@@ -13,14 +13,18 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public final class YkfabioChallenges extends JavaPlugin
         implements CommandExecutor, TabCompleter, Listener {
@@ -28,14 +32,19 @@ public final class YkfabioChallenges extends JavaPlugin
     private static final int MENU_SIZE = 54;
     private static final int ITEMS_PER_PAGE = 45;
     private static final String MENU_TITLE = ChatColor.DARK_PURPLE + "BastiGHG Challenges";
+    private static final String ADMIN_PREFIX =
+            ChatColor.RED + "" + ChatColor.BOLD + "ᴀᴅᴍɪɴ" + ChatColor.RESET + " ﾒ ";
 
     private List<ChallengeEntry> challenges = List.of();
+    private AdminModeManager adminModes;
+    private DatabaseManager database;
+    private CompletableFuture<Void> databaseReady;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        adminModes = new AdminModeManager(this);
 
-        // The catalogue loader owns and closes its resource stream.
         challenges = ChannelChallengeCatalogue.load(this);
         if (challenges.isEmpty()) {
             getLogger().severe("No valid BastiGHG challenge entries were loaded; disabling plugin.");
@@ -43,22 +52,68 @@ public final class YkfabioChallenges extends JavaPlugin
             return;
         }
 
-        PluginCommand command = getCommand("challenges");
-        if (command == null) {
-            getLogger().severe("Command 'challenges' is missing from plugin.yml.");
+        if (!registerCommand("challenges") || !registerCommand("admin")) {
+            getLogger().severe("A required command is missing from plugin.yml; disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-
-        command.setExecutor(this);
-        command.setTabCompleter(this);
         getServer().getPluginManager().registerEvents(this, this);
+
+        initializeDatabase();
 
         getLogger().info("Loaded " + challenges.size() + " BastiGHG challenge entries.");
     }
 
+    private boolean registerCommand(String name) {
+        PluginCommand command = getCommand(name);
+        if (command == null) {
+            getLogger().severe("Command '" + name + "' is missing from plugin.yml.");
+            return false;
+        }
+        command.setExecutor(this);
+        command.setTabCompleter(this);
+        return true;
+    }
+
+    private void initializeDatabase() {
+        String host = getConfig().getString("database.host", "127.0.0.1");
+        String databaseName = getConfig().getString("database.name", "minecraft");
+        String username = getConfig().getString("database.username", "minecraft");
+        String password = getConfig().getString("database.password", "");
+        if (password.isBlank() || password.equalsIgnoreCase("CHANGE_ME")) {
+            getLogger().warning("Admin ranks are unavailable: configure database.password in config.yml.");
+            return;
+        }
+
+        try {
+            database = new DatabaseManager(
+                    host,
+                    getConfig().getInt("database.port", 3306),
+                    databaseName,
+                    username,
+                    password,
+                    getConfig().getString("database.parameters", ""),
+                    getConfig().getInt("database.pool-size", 8),
+                    getConfig().getString("database.table-prefix", "ykfabio_")
+            );
+            databaseReady = database.initializeSchema();
+            databaseReady.whenComplete((ignored, error) -> {
+                if (error != null) {
+                    getLogger().severe("Could not initialize the MariaDB schema: " + rootMessage(error));
+                } else if (isEnabled()) {
+                    getLogger().info("MariaDB connection and schema are ready.");
+                }
+            });
+        } catch (RuntimeException exception) {
+            getLogger().severe("Invalid database configuration: " + exception.getMessage());
+        }
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (command.getName().equalsIgnoreCase("admin")) {
+            return handleAdminCommand(sender, args);
+        }
         if (!command.getName().equalsIgnoreCase("challenges")) {
             return false;
         }
@@ -91,8 +146,134 @@ public final class YkfabioChallenges extends JavaPlugin
         return true;
     }
 
+    private boolean handleAdminCommand(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(ChatColor.RED + "/admin kann nur im Spiel verwendet werden.");
+            return true;
+        }
+        if (args.length != 0) {
+            player.sendMessage(ChatColor.RED + "Verwendung: /admin");
+            return true;
+        }
+
+        String serverId = configuredServerId();
+        String activationServer = getConfig().getString("admin.activation-server", "challenge-1");
+        String lobbyServer = getConfig().getString("admin.lobby-server",
+                getConfig().getString("server.lobby", "lobby"));
+
+        if (serverId.equalsIgnoreCase(lobbyServer)) {
+            if (adminModes.isActive(player)) {
+                player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Der Adminmodus bleibt in der Lobby dauerhaft aktiv.");
+                return true;
+            }
+            lookupAdminRank(player, false);
+            return true;
+        }
+
+        if (!serverId.equalsIgnoreCase(activationServer)) {
+            player.sendMessage(ChatColor.RED + "/admin ist nur auf " + activationServer + " verfügbar.");
+            return true;
+        }
+
+        if (adminModes.isActive(player)) {
+            adminModes.deactivate(player);
+            player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Adminmodus deaktiviert.");
+            return true;
+        }
+
+        lookupAdminRank(player, true);
+        return true;
+    }
+
+    private void lookupAdminRank(Player player, boolean allowGrant) {
+        if (database == null || databaseReady == null) {
+            player.sendMessage(ChatColor.RED + "Die Admin-Datenbank ist nicht konfiguriert. Prüfe config.yml.");
+            return;
+        }
+
+        databaseReady.thenCompose(ignored -> database.isAdmin(player.getUniqueId()))
+                .thenCompose(hasRank -> {
+                    if (hasRank || !allowGrant) {
+                        return CompletableFuture.completedFuture(hasRank);
+                    }
+                    return database.grantAdminRank(player.getUniqueId(), player.getName())
+                            .thenApply(ignored -> true);
+                })
+                .whenComplete((hasRank, error) -> runForPlayer(player, () -> {
+                    if (error != null) {
+                        getLogger().warning("Admin lookup failed for " + player.getName() + ": " + rootMessage(error));
+                        player.sendMessage(ChatColor.RED + "Die Admin-Datenbank ist momentan nicht erreichbar.");
+                        return;
+                    }
+                    if (!hasRank) {
+                        player.sendMessage(ChatColor.RED + "Du hast keinen Admin-Rang. Er kann nur auf "
+                                + getConfig().getString("admin.activation-server", "challenge-1") + " vergeben werden.");
+                        return;
+                    }
+                    adminModes.activate(player);
+                    player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Adminmodus aktiviert.");
+                }));
+    }
+
+    private void loadLobbyAdmin(Player player) {
+        if (database == null || databaseReady == null) {
+            return;
+        }
+        databaseReady.thenCompose(ignored -> database.isAdmin(player.getUniqueId()))
+                .whenComplete((hasRank, error) -> {
+                    if (error != null) {
+                        getLogger().warning("Could not load lobby admin rank for " + player.getName()
+                                + ": " + rootMessage(error));
+                        return;
+                    }
+                    if (Boolean.TRUE.equals(hasRank)) {
+                        runForPlayer(player, () -> {
+                            adminModes.activate(player);
+                            player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Adminmodus ist in der Lobby aktiv.");
+                        });
+                    }
+                });
+    }
+
+    private void runForPlayer(Player player, Runnable action) {
+        player.getScheduler().run(this, task -> {
+            if (player.isOnline()) {
+                action.run();
+            }
+        }, () -> { });
+    }
+
+    private String configuredServerId() {
+        return getConfig().getString("server.id", "challenge-1").trim();
+    }
+
+    private static String rootMessage(Throwable throwable) {
+        Throwable current = throwable;
+        while (current.getCause() != null) {
+            current = current.getCause();
+        }
+        return current.getMessage() == null ? current.getClass().getSimpleName() : current.getMessage();
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        String lobbyServer = getConfig().getString("admin.lobby-server",
+                getConfig().getString("server.lobby", "lobby"));
+        if (configuredServerId().equalsIgnoreCase(lobbyServer)) {
+            loadLobbyAdmin(event.getPlayer());
+        }
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        adminModes.clear(event.getPlayer());
+    }
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (command.getName().equalsIgnoreCase("admin")) {
+            return List.of();
+        }
         if (args.length != 1 || !command.getName().equalsIgnoreCase("challenges")) {
             return List.of();
         }
@@ -248,6 +429,13 @@ public final class YkfabioChallenges extends JavaPlugin
     public void onInventoryDrag(InventoryDragEvent event) {
         if (event.getView().getTopInventory().getHolder() instanceof ChallengesMenu) {
             event.setCancelled(true);
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        if (database != null) {
+            database.close();
         }
     }
 

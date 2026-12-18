@@ -2,8 +2,8 @@
 source:
   channel-url: https://www.youtube.com/@BastiGHG
 
-# Network/database configuration is reserved for the next implementation phase.
 server:
+  # Set a unique ID on each Folia server.
   id: challenge-1
   role: challenge
   lobby: lobby
@@ -12,6 +12,12 @@ server:
     - challenge-2
     - challenge-3
     - challenge-4
+
+admin:
+  # /admin can grant/toggle admin mode only on this server.
+  activation-server: challenge-1
+  # Players with a stored admin rank automatically get admin mode in this lobby.
+  lobby-server: lobby
 
 database:
   host: 127.0.0.1

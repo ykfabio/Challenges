@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'de.ykfabio'
-version = '0.3.0'
+version = '0.4.0'
 
 repositories {
     mavenCentral()
@@ -15,7 +15,6 @@ dependencies {
     compileOnly 'dev.folia:folia-api:[26.3.build,)'
     compileOnly 'org.slf4j:slf4j-api:2.0.17'
 
-    // Retained for the network/database layer that will be added in a later version.
     implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.3'
     implementation('com.zaxxer:HikariCP:6.3.0') {
         exclude group: 'org.slf4j', module: 'slf4j-api'

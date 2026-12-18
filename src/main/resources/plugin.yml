@@ -1,19 +1,30 @@
 name: ykfabioChallenges
-version: 0.3.0
+version: 0.4.0
 main: de.ykfabio.challenges.YkfabioChallenges
 api-version: '26.3'
 folia-supported: true
 author: ykfabio
-description: BastiGHG Minecraft challenge catalogue
+description: BastiGHG challenge catalogue and admin foundation
 
 commands:
+  admin:
+    description: Activates or deactivates your admin mode
+    usage: /admin
+    permission: ykfabio.admin.activation
+    permission-message: '&cDafür hast du keine Berechtigung.'
   challenges:
     description: Opens the BastiGHG challenge catalogue
     usage: /challenges [page]
     permission: ykfabio.admin
-    permission-message: '&cDafür hast du keine Berechtigung.'
+    permission-message: '&cAktiviere zuerst den Adminmodus mit /admin.'
 
 permissions:
-  ykfabio.admin:
-    description: Access to ykfabio Challenges administration
+  ykfabio.admin.activation:
+    description: Allows an operator to activate admin mode on the configured server
     default: op
+  ykfabio.admin:
+    description: Allows access to admin-only plugin commands while admin mode is active
+    default: false
+  ykfabio.admin.command:
+    description: Permission node for future admin command handlers
+    default: false

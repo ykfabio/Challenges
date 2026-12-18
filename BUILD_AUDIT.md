@@ -1,30 +1,39 @@
-# ykfabio Challenges 0.3.0 – Prüfbericht
+# ykfabio Challenges 0.4.0 – Prüfbericht
 
-## Repository-Prüfung
+## Geprüfter Stand
 
-- Die in `plugin.yml` angegebene Hauptklasse ist vorhanden.
-- `/challenges [page]` ist registriert und besitzt einen Command-Handler.
-- Der Menü-Listener blockiert das Verschieben von Items in das GUI.
+- Die Hauptklasse in `plugin.yml` stimmt mit der Java-Klasse überein.
+- `/challenges [page]` ist registriert und besitzt einen Handler.
+- Das Challenge-Menü blockiert Klicks und Drag-Vorgänge in seinem Inventar.
 - Die Katalogdatei wird ohne Netzwerkzugriff aus dem Plugin-JAR geladen.
-- Doppelte Namen, leere Felder und nicht zu YouTube gehörende Quell-URLs werden beim Laden abgewiesen.
-- Die Katalogeinträge verweisen auf Videos von BastiGHG; die vorherige Quelle `challenge-plugin.de` wird nicht mehr verwendet.
-- Java-Toolchain: 25. Folia-API: 26.3.
+- Leere Felder, doppelte Namen und nicht unterstützte Quell-URLs werden beim Laden abgewiesen.
+- Java-Toolchain ist 25; die deklarierte Server-API ist Folia 26.3.
+- `/admin` ist als eigener Befehl registriert.
+- Die Admin-Berechtigungen haben `default: false`; Operatoren erhalten Admin-Befehlsrechte nicht automatisch.
+- Der Adminmodus erteilt die Berechtigungen über eine temporäre PermissionAttachment und entfernt sie beim Ausschalten oder Verlassen des Servers.
+- Ein Admin-Rang wird in MariaDB gespeichert. Auf dem konfigurierten Lobby-Server wird er beim Beitritt automatisch aktiviert.
+- Datenbankabfragen laufen in einem eigenen Executor und werden nicht synchron im Spieler-Event ausgeführt.
+- Tabellenpräfix, Datenbankname, Host und Port werden vor dem Aufbau der Verbindung validiert.
 
-## Einschränkung der Challenge-Auswertung
+## Konfiguration erforderlich
 
-Die aufgenommenen Formate sind anhand von BastiGHG-Videoseiten und Kanal-Metadaten zugeordnet. Die vollständigen Regeln wurden nicht für jedes Video vollständig transkribiert oder manuell im Video geprüft. Deshalb sind die Beschreibungen ausdrücklich als titelbasierte Kurzbeschreibungen gekennzeichnet. Die Liste ist noch keine nachweislich vollständige Auswertung aller Videos des Kanals.
+- Auf allen Folia-Servern muss `server.id` eindeutig gesetzt sein.
+- `admin.activation-server` muss auf genau die gewünschte Aktivierungsserver-ID zeigen.
+- `admin.lobby-server` muss der Lobby-ID entsprechen.
+- Alle Server müssen dieselbe MariaDB und denselben Tabellenpräfix verwenden.
+- Das Passwort `CHANGE_ME` muss ersetzt werden. Ohne gültige Datenbank sind Admin-Ränge und die automatische Lobby-Aktivierung nicht verfügbar.
 
 ## Noch nicht implementiert
 
 - Teamverwaltung und gemeinsamer Team-Backpack
 - Spectator-Inventar, Teleport und netzwerkweites Vanish
-- Velocity-Serverwechsel
+- Velocity-Serverwechsel und Proxy-seitige Spieleraktionen
 - Gemeinsamer Timer
 - Netzwerkweiter Reset und sichere Welt-Neugenerierung
-- MariaDB-gestützte Laufzeitlogik
+- Laufzeitlogik für die übrigen vorbereiteten Datenbanktabellen
 
-Diese Funktionen werden nicht als Plugin-Befehle registriert.
+Diese Funktionen werden nicht als fertige Befehle registriert. Für Serverwechsel, serverübergreifende Online-Spieleraktionen und sicheren Reset wird eine echte Velocity-Integration benötigt.
 
-## Build-Status
+## Verifikation
 
-GitHub Actions führt `gradle clean build` aus und speichert das JAR als Artefakt. Ein erfolgreicher CI-Build bestätigt die Kompilierung, aber keinen Livebetrieb auf Folia, Velocity oder MariaDB.
+Ein grüner CI-Build bestätigt nur, dass Gradle den Code kompilieren und das JAR erstellen konnte. Er beweist keinen Livebetrieb auf Folia, Velocity oder MariaDB. Vor dem Produktionseinsatz sind Tests auf mindestens zwei Folia-Servern mit derselben MariaDB erforderlich.

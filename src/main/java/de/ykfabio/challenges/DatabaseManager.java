@@ -4,9 +4,13 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public final class DatabaseManager implements AutoCloseable {
     private final HikariDataSource dataSource;
@@ -22,9 +26,15 @@ public final class DatabaseManager implements AutoCloseable {
         if (!prefix.matches("[A-Za-z0-9_]{1,32}")) {
             throw new IllegalArgumentException("Invalid database table prefix");
         }
+        if (!host.matches("[A-Za-z0-9._:-]{1,253}") || port < 1 || port > 65535
+                || !database.matches("[A-Za-z0-9_]{1,64}")) {
+            throw new IllegalArgumentException("Invalid database host, port, or database name");
+        }
         this.prefix = prefix;
+
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl("jdbc:mariadb://" + host + ":" + port + "/" + database + "?" + parameters);
+        String query = parameters == null || parameters.isBlank() ? "" : "?" + parameters;
+        config.setJdbcUrl("jdbc:mariadb://" + host + ":" + port + "/" + database + query);
         config.setUsername(username);
         config.setPassword(password);
         config.setMaximumPoolSize(Math.max(2, Math.min(poolSize, 20)));
@@ -37,7 +47,9 @@ public final class DatabaseManager implements AutoCloseable {
     }
 
     public String table(String name) {
-        if (!name.matches("[a-z_]+")) throw new IllegalArgumentException("Invalid table name");
+        if (!name.matches("[a-z_]+")) {
+            throw new IllegalArgumentException("Invalid table name");
+        }
         return "`" + prefix + name + "`";
     }
 
@@ -92,11 +104,49 @@ public final class DatabaseManager implements AutoCloseable {
         });
     }
 
-    public String prefix() { return prefix; }
+    public CompletableFuture<Boolean> isAdmin(UUID playerId) {
+        return query(connection -> {
+            String sql = "SELECT is_admin FROM " + table("network_players") + " WHERE player_uuid = ?";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, playerId.toString());
+                try (ResultSet result = statement.executeQuery()) {
+                    return result.next() && result.getBoolean("is_admin");
+                }
+            }
+        });
+    }
+
+    public CompletableFuture<Void> grantAdminRank(UUID playerId, String playerName) {
+        return query(connection -> {
+            String sql = "INSERT INTO " + table("network_players") +
+                    " (player_uuid, player_name, is_admin, online, last_seen) " +
+                    "VALUES (?, ?, 1, 0, CURRENT_TIMESTAMP(3)) " +
+                    "ON DUPLICATE KEY UPDATE player_name = VALUES(player_name), " +
+                    "is_admin = 1, last_seen = CURRENT_TIMESTAMP(3)";
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, playerId.toString());
+                statement.setString(2, playerName);
+                statement.executeUpdate();
+            }
+            return null;
+        });
+    }
+
+    public String prefix() {
+        return prefix;
+    }
 
     @Override
     public void close() {
         executor.shutdown();
+        try {
+            if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
+                executor.shutdownNow();
+            }
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            executor.shutdownNow();
+        }
         dataSource.close();
     }
 
