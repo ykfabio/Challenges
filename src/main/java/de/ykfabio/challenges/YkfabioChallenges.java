@@ -29,6 +29,7 @@ import java.util.concurrent.CompletableFuture;
 public final class YkfabioChallenges extends JavaPlugin
         implements CommandExecutor, TabCompleter, Listener {
 
+    private static final String BRANDING = "Made by ykfabio";
     private static final int MENU_SIZE = 54;
     private static final int ITEMS_PER_PAGE = 45;
     private static final String MENU_TITLE = ChatColor.DARK_PURPLE + "BastiGHG Challenges";
@@ -61,6 +62,7 @@ public final class YkfabioChallenges extends JavaPlugin
 
         initializeDatabase();
 
+        getLogger().info(BRANDING);
         getLogger().info("Loaded " + challenges.size() + " BastiGHG challenge entries.");
     }
 
@@ -307,6 +309,7 @@ public final class YkfabioChallenges extends JavaPlugin
         if (page > 0) {
             inventory.setItem(45, createButton(Material.ARROW, ChatColor.YELLOW + "Vorherige Seite"));
         }
+        inventory.setItem(48, createButton(Material.NAME_TAG, ChatColor.GRAY + BRANDING));
         inventory.setItem(49, createButton(Material.BOOK, ChatColor.GOLD + "Seite "
                 + (page + 1) + "/" + pageCount()));
         if (page + 1 < pageCount()) {

@@ -23,6 +23,15 @@ jobs:
           gradle-version: '9.1.0'
       - name: Build plugin
         run: gradle --no-daemon clean build
+      - name: Package complete source code
+        run: git archive --format=zip --output=build/ykfabio-challenges-sources-0.4.0.zip HEAD
+      - name: Upload source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ykfabio-challenges-sources-0.4.0
+          path: build/ykfabio-challenges-sources-0.4.0.zip
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:

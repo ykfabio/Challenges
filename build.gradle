@@ -22,6 +22,7 @@ dependencies {
 }
 
 java {
+    withSourcesJar()
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
@@ -39,4 +40,14 @@ jar {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}
+
+// Embed creator attribution in the compiled plugin JAR metadata.
+jar {
+    manifest {
+        attributes(
+            'Implementation-Vendor': 'ykfabio',
+            'Made-By': 'ykfabio'
+        )
+    }
 }
