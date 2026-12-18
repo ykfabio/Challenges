@@ -1,19 +1,17 @@
-# Copy this plugin to all four challenge servers and the lobby if /bp should work there.
-# Give every server a UNIQUE server-id.
+# Current catalogue source: BastiGHG's official YouTube channel only.
+source:
+  channel-url: https://www.youtube.com/@BastiGHG
+
+# Network/database configuration is reserved for the next implementation phase.
 server:
   id: challenge-1
-  role: challenge # challenge or lobby
+  role: challenge
   lobby: lobby
   challenge-servers:
     - challenge-1
     - challenge-2
     - challenge-3
     - challenge-4
-
-source:
-  # This is the ONLY challenge catalogue source used by the plugin.
-  url: https://challenge-plugin.de/challenges/
-  refresh-minutes: 30
 
 database:
   host: 127.0.0.1
@@ -24,15 +22,3 @@ database:
   parameters: useUnicode=true&characterEncoding=utf8&useSsl=false
   pool-size: 8
   table-prefix: ykfabio_
-
-reset:
-  # /reset records one reset request for all configured challenge servers.
-  # Restart the four servers from the panel after running /reset.
-  # Their world folders are moved to backup folders on next startup so Minecraft can generate fresh worlds.
-  world-folders:
-    - world
-    - world_nether
-    - world_the_end
-
-spectator:
-  restore-inventory-on-disable: true

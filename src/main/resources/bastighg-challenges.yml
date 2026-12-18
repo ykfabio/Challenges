@@ -1,0 +1,83 @@
+# Catalogue built from BastiGHG's official YouTube video pages only.
+# Descriptions are deliberately title-based; verify full gameplay rules in each source video.
+challenges:
+  - category: Projekte
+    name: "Level = Border"
+    description: "Ein Level-basiertes Minecraft-Projekt mit einer Weltgrenze. Die genaue Skalierung der Border ist aus dem Videotitel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=2HxqiKNyoss"
+  - category: Projekte
+    name: "Level = Teleport"
+    description: "Ein Level-Projekt mit einer Teleport-Mechanik. Konkrete Auslöser und Grenzen sind aus dem Videotitel nicht erkennbar."
+    sourceUrl: "https://www.youtube.com/watch?v=5533MMY3VAA"
+  - category: Battles
+    name: "Force Item Battle"
+    description: "Ein Battle, bei dem es darum geht, ein vorgegebenes Item als Erste:r zu bekommen. Weitere Rundenregeln sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=DwEIBWq41l4"
+  - category: Battles
+    name: "Oldschool Force Item Battle"
+    description: "Eine Battle-Variante, in der möglichst viele Items gesammelt werden. Zeitlimit und Wertung sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=ddQ2lkCvvSM"
+  - category: Projekte
+    name: "All & Only Chests"
+    description: "Ein Projekt mit dem Fokus auf Strukturen und Truhen. Der Videotitel nennt eine wiederholte Struktursuche; das vollständige Loot-Regelwerk ist daraus nicht ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=sVSYU4v7A3U"
+  - category: Battles
+    name: "XXL Monster Army Battle"
+    description: "Eine XXL-Monsterarmee tritt in einem 1v1v1v1-Battle an. Aufbau, Steuerung und Wertung sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=sbWooegbf_A"
+  - category: Bewegungs-Challenges
+    name: "Nur nach oben laufen"
+    description: "Eine Langzeit-Challenge mit dem im Titel genannten Bewegungsziel. Genaue Ausnahmen und Bedingungen sind im Titel nicht beschrieben."
+    sourceUrl: "https://www.youtube.com/watch?v=LR0dzHnINic"
+  - category: Randomizer
+    name: "Alles ist super random (2022)"
+    description: "Ein Minecraft-Randomizer-Projekt. Welche Aktionen und Spielmechaniken zufällig verändert werden, geht aus dem Titel allein nicht hervor."
+    sourceUrl: "https://www.youtube.com/watch?v=7bWWjP4MYAg"
+  - category: Randomizer
+    name: "Alles ist super random – wirklich alles (2026)"
+    description: "Eine spätere Variante des Super-Randomizer-Formats. Die genaue Liste der zufälligen Mechaniken ist aus dem Titel allein nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=24l_7J91jEM"
+  - category: Randomizer
+    name: "Jeder Chunk = 1 Block"
+    description: "Ein Weltformat, dessen Titel jedem Chunk einen Block zuordnet. Die genaue Platzierungs- und Abbauregel ist aus dem Titel nicht ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=WvJA1RGJBvs"
+  - category: Randomizer
+    name: "Schaden = Random Item"
+    description: "Schaden ist mit einem zufälligen Item verknüpft. Die genaue Auslösung und die Item-Bedingungen sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=Qx8HQMiZO_4"
+  - category: Randomizer
+    name: "Alle Kisten = Random"
+    description: "Ein Randomizer-Format mit zufälligen Kisten und Crafting-Bezug. Die genaue Zuordnung ist aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=WCRU-pHr4-c"
+  - category: Randomizer
+    name: "Crafting = vertauscht"
+    description: "Ein Chaos-Randomizer, bei dem Crafting-Ergebnisse vertauscht werden. Das genaue Mapping ist aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=jl3_hFFLw00"
+  - category: Randomizer
+    name: "Crafting = Random Monster"
+    description: "Ein Randomizer, der Crafting mit zufälligen Monstern verbindet. Genaue Rezept- und Monsterregeln sind aus dem Titel nicht ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=1F2TEsMUD7o"
+  - category: Randomizer
+    name: "Jeder Chunk = Zufälliger Effekt"
+    description: "Jeder Chunk ist mit einem zufälligen Effekt verbunden. Effektliste und Auslösung sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=JjDsnKeulqI"
+  - category: Randomizer
+    name: "Blöcke = Random Items"
+    description: "Blöcke sind mit zufälligen Items verknüpft. Der genaue Drop-Ablauf ist aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=d2u3CQ7QsF4"
+  - category: Randomizer
+    name: "Welt = alles vertauscht"
+    description: "Ein Randomizer-Projekt mit vertauschten Elementen der Minecraft-Welt. Welche Elemente betroffen sind, geht aus dem Titel allein nicht hervor."
+    sourceUrl: "https://www.youtube.com/watch?v=RQ47xsK-D-Q"
+  - category: Randomizer
+    name: "Blöcke = Random Monster"
+    description: "Ein Randomizer-Format, das Blöcke mit zufälligen Monstern verbindet. Die genaue Zuordnung ist aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=jEOoqNVuH5Q"
+  - category: Randomizer
+    name: "Chunk = Random Monster"
+    description: "Ein Chunk-Randomizer mit zufälligen Monstern. Die genaue Auslösung und die Bedingungen sind aus dem Titel nicht vollständig erkennbar."
+    sourceUrl: "https://www.youtube.com/watch?v=v68S22nv_OY"
+  - category: Langzeit-Challenges
+    name: "24 Stunden: Monster, Achievements und Items"
+    description: "Eine 24-Stunden-Minecraft-Challenge mit den im Titel genannten Zielen. Die genaue Aufgabenliste und Abschlussbedingung sind daraus nicht ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=bdrJWqsapo8"

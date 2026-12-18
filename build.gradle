@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'de.ykfabio'
-version = '0.2.1'
+version = '0.3.0'
 
 repositories {
     mavenCentral()
@@ -11,14 +11,12 @@ repositories {
 }
 
 dependencies {
-    // Folia 26.3 API; provided by the server, never bundled in the plugin jar.
+    // Provided by the Folia 26.3 server.
     compileOnly 'dev.folia:folia-api:[26.3.build,)'
     compileOnly 'org.slf4j:slf4j-api:2.0.17'
 
+    // Retained for the network/database layer that will be added in a later version.
     implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.3'
-    implementation 'org.jsoup:jsoup:1.18.3'
-
-    // Paper/Folia already provide SLF4J at runtime.
     implementation('com.zaxxer:HikariCP:6.3.0') {
         exclude group: 'org.slf4j', module: 'slf4j-api'
     }
@@ -38,7 +36,6 @@ tasks.withType(JavaCompile).configureEach {
 jar {
     archiveBaseName = 'ykfabio-challenges'
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    // Bundle runtime libraries so the MariaDB JDBC driver is present on every backend.
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
