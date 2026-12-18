@@ -1,0 +1,52 @@
+# Source: https://challenge-plugin.de/challenges/
+# Official section: Community-Favorites
+# These are catalogue entries only; challenge-specific gameplay mechanics are separate.
+challenges:
+  - category: Randomizer
+    name: "Randomizer"
+    description: "Jeder Block droppt beim Abbauen zufällige Items."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Projekte
+    name: "Level = Border"
+    description: "Ihr startet auf einem Block. Jedes gemeinsame Level vergrößert die Border um einen Block in jede Richtung."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: "Besondere Welten"
+    name: "One Block"
+    description: "Alle 30 Sekunden ein zufälliges Item, sonst nichts. Baut euch damit von einem einzigen Block im Nichts aus eine Welt."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Battles
+    name: "Force Item Battle"
+    description: "Sammelt in begrenzter Zeit so viele Items wie möglich. Wer am Ende die meisten hat, gewinnt."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Projekte
+    name: "Alle Items sammeln"
+    description: "Sammelt gemeinsam jedes Item, das es im Survival gibt, eins nach dem anderen."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Randomizer
+    name: "Super-Randomizer"
+    description: "Start mit einem Block-Drop-Randomizer. In festen Abständen kommt ein weiterer Zufall dazu."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Randomizer
+    name: "Schaden = Random Item"
+    description: "Jeder Schaden gibt euch ein zufälliges Item. Nach 100 Minuten wird eure Insel im Void zum End."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Projekte
+    name: "Level = Block"
+    description: "Startet auf 3×3 Blöcken und erweitert euren gemeinsamen Bereich, indem ihr mit XP neue Blöcke kauft."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Projekte
+    name: "Full-Netherite-Beacon"
+    description: "Baut gemeinsam einen Beacon auf einer vollen Pyramide aus 164 Netherite Blocks."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: "Monster & Kreaturen"
+    name: "Alle Mobs vertauscht"
+    description: "Jede Kreatur wird zu einem gefährlichen Monster. Aus Hasen werden vielleicht Creeper, aus Villagern Hexen."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: "Schaden & Leben"
+    name: "Ohne Schaden"
+    description: "Spielt Minecraft durch, ohne ein einziges halbes Herz zu verlieren. Der erste Schaden beendet die Challenge für alle."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
+  - category: Battles
+    name: "Force Mob Battle"
+    description: "Tötet in begrenzter Zeit so viele vorgegebene Kreaturen wie möglich. Wer am Ende die meisten hat, gewinnt."
+    sourceUrl: "https://challenge-plugin.de/challenges/"
