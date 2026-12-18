@@ -7,6 +7,7 @@ Minecraft plugin project for Folia 26.3 (Java 25).
 - `/challenges [page]` opens a paginated inventory menu.
 - The menu catalogue is sourced only from videos published on BastiGHG's official YouTube channel.
 - Every entry links to its source video.
+- The current starter catalogue contains 26 formats found so far; it is not claimed to be a complete review of every upload on the channel.
 - Descriptions are conservative summaries of the verified video titles. They are **not** presented as a complete transcription of each video's rules.
 
 ## Build

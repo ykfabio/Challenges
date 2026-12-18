@@ -27,4 +27,4 @@ Diese Funktionen werden nicht als Plugin-Befehle registriert.
 
 ## Build-Status
 
-Ein erfolgreicher GitHub-Actions-Build ist vor einer Freigabe abzuwarten. Ein CI-Build bestätigt nur die Kompilierung, keinen Livebetrieb auf Folia, Velocity oder MariaDB.
+GitHub Actions führt `gradle clean build` aus und speichert das JAR als Artefakt. Ein erfolgreicher CI-Build bestätigt die Kompilierung, aber keinen Livebetrieb auf Folia, Velocity oder MariaDB.

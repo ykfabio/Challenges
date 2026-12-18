@@ -16,7 +16,7 @@ challenges:
   - category: Battles
     name: "Oldschool Force Item Battle"
     description: "Eine Battle-Variante, in der möglichst viele Items gesammelt werden. Zeitlimit und Wertung sind aus dem Titel nicht ersichtlich."
-    sourceUrl: "https://www.youtube.com/watch?v=ddQ2lkCvvSM"
+    sourceUrl: "https://www.youtube.com/watch?v=5pMeM_uY0M0"
   - category: Projekte
     name: "All & Only Chests"
     description: "Ein Projekt mit dem Fokus auf Strukturen und Truhen. Der Videotitel nennt eine wiederholte Struktursuche; das vollständige Loot-Regelwerk ist daraus nicht ableitbar."
@@ -81,3 +81,28 @@ challenges:
     name: "24 Stunden: Monster, Achievements und Items"
     description: "Eine 24-Stunden-Minecraft-Challenge mit den im Titel genannten Zielen. Die genaue Aufgabenliste und Abschlussbedingung sind daraus nicht ableitbar."
     sourceUrl: "https://www.youtube.com/watch?v=bdrJWqsapo8"
+
+  - category: Projekte
+    name: "Level = Block (XXL Duo Challenge)"
+    description: "Ein Duo-Projekt mit einem Level- und Block-Fortschrittssystem. Die exakten Levelschritte und Blockregeln sind aus dem Videotitel nicht ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=yahCECwHhzQ"
+  - category: Randomizer
+    name: "Level = Random Item"
+    description: "Ein Level-basiertes Randomizer-Format, bei dem Items mit dem Level verknüpft sind. Die genauen Item-Freischaltungen sind aus dem Titel nicht ersichtlich."
+    sourceUrl: "https://www.youtube.com/watch?v=MRsHee8KDo8"
+  - category: Battles
+    name: "Kann ich _____ Monster besiegen? (Neues Battle Format)"
+    description: "Ein Battle-Format mit mehreren Versuchen gegen ein Monster. Die genaue Ausrüstungsauswahl und Punktewertung muss im Video geprüft werden."
+    sourceUrl: "https://www.youtube.com/watch?v=DmHTh_vN_-o"
+  - category: Battles
+    name: "Zwerge vs. Riesen Hide & Seek Battle"
+    description: "Ein Verstecken-und-Suchen-Battle mit Zwergen und Riesen. Die vollständigen Rollen-, Zeit- und Siegregeln sind im Titel nicht enthalten."
+    sourceUrl: "https://www.youtube.com/watch?v=feDvUF1rvjY"
+  - category: Battles
+    name: "XXL GHG Olympiade"
+    description: "Ein großes Minecraft-Wettkampfformat mit mehreren Teilnehmern. Die einzelnen Disziplinen und die Wertung müssen im Video geprüft werden."
+    sourceUrl: "https://www.youtube.com/watch?v=o6hD3wtQ4uc"
+  - category: Welt-Varianten
+    name: "Minecraft-Welt besteht nur aus Obsidian"
+    description: "Eine Welt-Variante, in der die Minecraft-Welt laut Titel ausschließlich aus Obsidian besteht. Die genauen Generierungs- und Abbauregeln sind nicht aus dem Titel ableitbar."
+    sourceUrl: "https://www.youtube.com/watch?v=QhCdOSqbWzI"
