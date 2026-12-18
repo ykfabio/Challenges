@@ -35,12 +35,7 @@ public final class YkfabioChallenges extends JavaPlugin
     public void onEnable() {
         saveDefaultConfig();
 
-        if (getResource("bastighg-challenges.yml") == null) {
-            getLogger().severe("bastighg-challenges.yml is missing from the plugin JAR.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
+        // The catalogue loader owns and closes its resource stream.
         challenges = ChannelChallengeCatalogue.load(this);
         if (challenges.isEmpty()) {
             getLogger().severe("No valid BastiGHG challenge entries were loaded; disabling plugin.");
