@@ -152,65 +152,26 @@ public final class YkfabioChallenges extends JavaPlugin
     }
 
     private boolean handleAdminCommand(CommandSender sender, String[] args) {
-        String serverId = configuredServerId();
-        String activationServer = getConfig().getString("admin.activation-server", "challenge-1");
-
-        if (args.length > 1) {
-            sender.sendMessage(ChatColor.RED + "Verwendung: /admin [Spieler]");
-            return true;
-        }
-
-        // /admin <Spieler> grants a persistent admin rank. Console can use this form too.
-        if (args.length == 1) {
-            if (!serverId.equalsIgnoreCase(activationServer)) {
-                sender.sendMessage(ChatColor.RED + "Admin-Ränge können nur auf " + activationServer + " vergeben werden.");
-                return true;
-            }
-            if (sender instanceof Player && !sender.hasPermission("ykfabio.admin.activation")) {
-                sender.sendMessage(ChatColor.RED + "Dafür hast du keine Berechtigung.");
-                return true;
-            }
-
-            Player target = Bukkit.getPlayerExact(args[0]);
-            if (target == null) {
-                sender.sendMessage(ChatColor.RED + "Spieler '" + args[0] + "' ist nicht online.");
-                sender.sendMessage(ChatColor.GRAY + "Aktuell können nur Spieler vergeben werden, die online sind.");
-                return true;
-            }
-            if (database == null || databaseReady == null) {
-                sender.sendMessage(ChatColor.RED + "Die Admin-Datenbank ist nicht konfiguriert oder nicht erreichbar.");
-                return true;
-            }
-
-            databaseReady.thenCompose(ignored ->
-                    database.grantAdminRank(target.getUniqueId(), target.getName()))
-                    .whenComplete((ignored, error) -> {
-                        if (error != null) {
-                            getLogger().warning("Could not grant admin rank to " + target.getName()
-                                    + ": " + rootMessage(error));
-                            sender.sendMessage(ChatColor.RED + "Admin-Rang konnte nicht gespeichert werden.");
-                            return;
-                        }
-                        runForPlayer(target, () -> {
-                            adminModes.activate(target);
-                            target.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Dein Admin-Rang wurde aktiviert.");
-                        });
-                        sender.sendMessage(ChatColor.GREEN + "Admin-Rang für " + target.getName()
-                                + " wurde dauerhaft in MariaDB gespeichert.");
-                    });
+        if (args.length != 0) {
+            sender.sendMessage(ChatColor.RED + "Verwendung: /admin");
             return true;
         }
 
         if (!(sender instanceof Player player)) {
-            sender.sendMessage(ChatColor.RED + "Die Konsole muss einen Spielernamen angeben: /admin <Spieler>");
+            sender.sendMessage(ChatColor.RED + "Dieser Befehl kann nur von Spielern verwendet werden.");
             return true;
         }
 
+        String serverId = configuredServerId();
+        String activationServer = getConfig().getString("admin.activation-server", "challenge-1");
         String lobbyServer = getConfig().getString("admin.lobby-server",
                 getConfig().getString("server.lobby", "lobby"));
+
+        // An existing admin rank is always restored in the lobby and cannot be toggled off there.
         if (serverId.equalsIgnoreCase(lobbyServer)) {
             if (adminModes.isActive(player)) {
-                player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY + "Der Adminmodus bleibt in der Lobby dauerhaft aktiv.");
+                player.sendMessage(ADMIN_PREFIX + ChatColor.GRAY
+                        + "Der Adminmodus bleibt in der Lobby dauerhaft aktiv.");
                 return true;
             }
             lookupAdminRank(player, false);
@@ -232,6 +193,7 @@ public final class YkfabioChallenges extends JavaPlugin
             return true;
         }
 
+        // Operators can activate their own persistent rank; targeting other players is not supported.
         lookupAdminRank(player, true);
         return true;
     }

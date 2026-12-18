@@ -1,41 +1,62 @@
 # ykfabio Challenges
 
-Minecraft plugin project for Folia 26.3 (Java 25).
+**Version:** 0.4.1  
+**Author:** ykfabio  
+**Branding:** Made by ykfabio
 
-## Current implementation (0.4.0)
+Minecraft plugin foundation for Folia 26.3, built with Java 25.
+
+## Implemented in this build
 
 - `/challenges [page]` opens a paginated inventory menu.
-- The menu catalogue is sourced from the configured BastiGHG channel catalogue.
-- Every entry links to its source video.
-- The starter catalogue currently contains 26 entries; it is not claimed to be a complete review of every upload.
-- Descriptions are conservative title-based summaries, not complete transcriptions of video rules.
-- `/admin` grants a persistent admin rank on the configured activation server and toggles the local admin mode.
-- Admin-only plugin permissions are explicitly disabled by default, including for operators; they are attached only while admin mode is active.
+- The menu catalogue is bundled in the plugin JAR and loaded locally without a runtime web request.
+- Each catalogue entry includes a source video URL.
+- The bundled catalogue currently contains 26 entries. It is not a verified complete list of every BastiGHG challenge.
+- `/admin` has no player-target argument. It only affects the player who runs it.
+- On the configured activation server, an operator can activate their own persistent admin rank and toggle their local admin mode.
 - Players with a stored admin rank automatically receive admin mode on the configured lobby server.
-- Admin ranks are stored in the shared MariaDB `network_players` table.
+- Admin-only permissions are attached temporarily and removed when admin mode is disabled or the player leaves.
+- MariaDB stores admin rank state and the project has shared database schema foundations for later features.
+- The plugin JAR contains `Made by ykfabio` in its manifest and logs this branding at startup.
 
-## Configuration
+## Not implemented yet
 
-Set `server.name`, `server.id`, and `server.role` separately on every Paper/Folia backend. Example: Lobby uses `name: "Lobby"`, `id: lobby`, `role: lobby`; Challenge 1 uses `name: "Challenge 1"`, `id: challenge-1`, `role: challenge`. Velocity is a proxy, not a Paper/Folia backend, so this plugin JAR must not be installed on Velocity; configure its name in Velocity separately. The plugin logs the configured name, ID, and role at startup.\n\n`/admin` toggles your own admin mode on the configured activation server. `/admin <Spieler>` grants a persistent admin rank to an online player and can be run by the console as well as an authorized operator. The target player must be online on that backend when the command is run. Set `admin.activation-server` to the one server where an operator may grant/toggle an admin rank. Set `admin.lobby-server` to the lobby's ID.
+This version is **not the complete network plugin**. The following requested features are not implemented and their commands are not registered:
 
-Configure MariaDB credentials in `database` on every server. All servers must use the same database and table prefix. Never leave the password as `CHANGE_ME`.
+- `/reset` with proxy coordination and safe world regeneration
+- `/spec` tools, inventory inspection, vanish and spectator controls
+- `/gm`, `/send`, `/remove`
+- `/teams`, `/bp`
+- `/timer`, `/time`, `/setting`, `/find`, `/msg`
+- Velocity companion plugin and cross-server messaging/transfer
+- Multi-server challenge assignment and complete shared-state runtime logic
 
-## Build
+Do not install this version expecting those features to work.
+
+## Backend configuration
+
+Install this Paper/Folia JAR on each backend, not on Velocity. Set a unique `server.id` and the correct `server.role` in each backend's `plugins/ykfabioChallenges/config.yml`.
+
+Example IDs:
+- Lobby: `lobby`, role `lobby`
+- Challenge servers: `challenge-1` through `challenge-4`, role `challenge`
+
+All backends must use the same MariaDB database and table prefix. Configure the database host, port, name, username and password in each backend config. Replace `CHANGE_ME` with a secure password. Keep the password private.
+
+The default Hikari pool size is 8 per backend. For 5 Paper/Folia backends this can allow up to 40 pooled connections, before any Velocity-side or other application connections are counted. The MariaDB server's connection limit must be sized accordingly.
+
+## Build and verification
 
 Requirements:
 - JDK 25
-- Gradle 9.1 or newer
+- Gradle 9.1+
 
-Run:
+Build with:
 
 ```bash
-gradle clean build
+gradle --no-daemon clean build
 ```
 
-The JAR is created in `build/libs/ykfabio-challenges-0.4.0.jar`.
+The plugin JAR is written to `build/libs/ykfabio-challenges-0.4.1.jar`.
 
-## Not yet implemented
-
-Team management, shared team backpacks, spectator tools, cross-server player transfer, a shared timer, and coordinated world reset are not implemented in this version. No commands for those functions are registered. In particular, a safe multi-server reset needs a Velocity-side coordinator and a tested server restart/world-regeneration process.
-
-A successful CI build confirms compilation only. Live Folia and MariaDB tests are still required before production use.
+CI compiles the project and uploads the JAR and source package. A successful CI build verifies compilation and packaging; it does not prove live compatibility with a running Folia network or MariaDB instance.

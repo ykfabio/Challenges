@@ -1,39 +1,39 @@
-# ykfabio Challenges 0.4.0 – Prüfbericht
+# ykfabio Challenges 0.4.1 – Build audit
 
-## Geprüfter Stand
+## Changes in 0.4.1
 
-- Die Hauptklasse in `plugin.yml` stimmt mit der Java-Klasse überein.
-- `/challenges [page]` ist registriert und besitzt einen Handler.
-- Das Challenge-Menü blockiert Klicks und Drag-Vorgänge in seinem Inventar.
-- Die Katalogdatei wird ohne Netzwerkzugriff aus dem Plugin-JAR geladen.
-- Leere Felder, doppelte Namen und nicht unterstützte Quell-URLs werden beim Laden abgewiesen.
-- Java-Toolchain ist 25; die deklarierte Server-API ist Folia 26.3.
-- `/admin` ist als eigener Befehl registriert.
-- Die Admin-Berechtigungen haben `default: false`; Operatoren erhalten Admin-Befehlsrechte nicht automatisch.
-- Der Adminmodus erteilt die Berechtigungen über eine temporäre PermissionAttachment und entfernt sie beim Ausschalten oder Verlassen des Servers.
-- Ein Admin-Rang wird in MariaDB gespeichert. Auf dem konfigurierten Lobby-Server wird er beim Beitritt automatisch aktiviert.
-- Datenbankabfragen laufen in einem eigenen Executor und werden nicht synchron im Spieler-Event ausgeführt.
-- Tabellenpräfix, Datenbankname, Host und Port werden vor dem Aufbau der Verbindung validiert.
+- Removed the `/admin <player>` target form.
+- `/admin` now accepts no arguments and can only affect the invoking player.
+- Updated the project version and artifact names.
+- Kept creator attribution in plugin metadata, startup log and JAR manifest.
+- Fixed the CI source artifact path so the downloaded source artifact contains the project tree directly rather than an extra nested ZIP.
 
-## Konfiguration erforderlich
+## Verified from source
 
-- Auf allen Folia-Servern muss `server.id` eindeutig gesetzt sein.
-- `admin.activation-server` muss auf genau die gewünschte Aktivierungsserver-ID zeigen.
-- `admin.lobby-server` muss der Lobby-ID entsprechen.
-- Alle Server müssen dieselbe MariaDB und denselben Tabellenpräfix verwenden.
-- Das Passwort `CHANGE_ME` muss ersetzt werden. Ohne gültige Datenbank sind Admin-Ränge und die automatische Lobby-Aktivierung nicht verfügbar.
+- Main class in `plugin.yml` matches `YkfabioChallenges`.
+- `/admin` and `/challenges` are declared in `plugin.yml` and registered by the main class.
+- `/challenges [page]` validates its page argument and opens the bundled catalogue menu.
+- Menu click and drag handlers cancel interaction with the menu inventory.
+- Catalogue entries are checked for required fields, unique names and HTTPS YouTube URLs.
+- Java toolchain/release is 25; the declared server API is Folia 26.3.
+- Admin-only permission nodes are default-deny and are attached only while local admin mode is active.
+- Admin ranks are stored in MariaDB; the lobby loads stored admin state on player join.
+- Database work is executed asynchronously through a dedicated executor.
+- Database prefix, host, port and database name are validated before connection setup.
+- JAR metadata includes `Implementation-Vendor: ykfabio` and `Made-By: ykfabio`.
 
-## Noch nicht implementiert
+## Not verified by this build
 
-- Teamverwaltung und gemeinsamer Team-Backpack
-- Spectator-Inventar, Teleport und netzwerkweites Vanish
-- Velocity-Serverwechsel und Proxy-seitige Spieleraktionen
-- Gemeinsamer Timer
-- Netzwerkweiter Reset und sichere Welt-Neugenerierung
-- Laufzeitlogik für die übrigen vorbereiteten Datenbanktabellen
+- Live execution on a Folia 26.3 server.
+- MariaDB credentials, connectivity, failover or connection-limit behavior in the user's hosting environment.
+- Any Velocity integration or cross-server behavior.
+- The complete requested command set and network-wide reset.
+- Complete accuracy/completeness of all challenge names and descriptions.
 
-Diese Funktionen werden nicht als fertige Befehle registriert. Für Serverwechsel, serverübergreifende Online-Spieleraktionen und sicheren Reset wird eine echte Velocity-Integration benötigt.
+## Not implemented
 
-## Verifikation
+The current build does not implement `/reset`, `/spec`, `/gm`, `/send`, `/remove`, `/teams`, `/bp`, `/timer`, `/time`, `/setting`, `/find` or `/msg`. There is no Velocity companion JAR. Those features must not be treated as available.
 
-Ein grüner CI-Build bestätigt nur, dass Gradle den Code kompilieren und das JAR erstellen konnte. Er beweist keinen Livebetrieb auf Folia, Velocity oder MariaDB. Vor dem Produktionseinsatz sind Tests auf mindestens zwei Folia-Servern mit derselben MariaDB erforderlich.
+## Release rule
+
+A green CI run confirms compilation and packaging only. Production use still requires live testing on the target Folia version and a real MariaDB instance.

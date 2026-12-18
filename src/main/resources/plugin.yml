@@ -1,10 +1,10 @@
 name: ykfabioChallenges
-version: 0.4.0
+version: 0.4.1
 main: de.ykfabio.challenges.YkfabioChallenges
 api-version: '26.3'
 folia-supported: true
 author: ykfabio
-description: BastiGHG challenge catalogue and admin foundation
+description: BastiGHG challenge catalogue and admin foundation | Made by ykfabio
 
 commands:
   admin:
